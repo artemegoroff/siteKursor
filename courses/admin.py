@@ -15,6 +15,7 @@ from adminsortable2.admin import (
 from tinymce.widgets import TinyMCE
 
 from .admin_lesson_table import LessonTablePreferencesMixin
+from .admin_lesson_content import LessonContentIndicatorsMixin
 
 from .models import (
     LearningCourse,
@@ -606,7 +607,7 @@ class MoveLessonsToModuleForm(forms.Form):
 # ---------------------------------------------------------
 
 @admin.register(Lesson)
-class LessonAdmin(LessonTablePreferencesMixin, SortableAdminMixin, admin.ModelAdmin):
+class LessonAdmin(LessonTablePreferencesMixin, LessonContentIndicatorsMixin, SortableAdminMixin, admin.ModelAdmin):
     inlines = [LessonBlockInline]
 
     fields = (
