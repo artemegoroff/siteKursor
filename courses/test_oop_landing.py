@@ -14,7 +14,7 @@ class OopLandingTests(TestCase):
         self.assertTemplateUsed(response, 'courses/landing/python_oop.html')
         for text in ('/learn/basic-python/', '/learn/functional-python/',
                      '/learn/python-modules-files/', 'Желательно, но не обязательно',
-                     'Вся теория', 'https://stepik.org/course/114354/promo'):
+                     'Вся теория', 'https://stepik.org/a/114354'):
             self.assertContains(response, text)
         self.assertContains(response, 'class="oo-module"', count=10)
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', response.content.decode(), re.S).group(1))

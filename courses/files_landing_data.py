@@ -5,7 +5,7 @@ FILES_PYTHON = {
     'name': 'Сохрани меня, если сможешь: модули и файлы в Python',
     'subtitle': 'Организуй Python-проект, настрой окружение и научись сохранять данные: текстовые файлы, JSON, CSV, XML и pickle.',
     'level': 'Intermediate', 'is_free': False,
-    'stepik_url': 'https://stepik.org/course/230401/promo',
+    'stepik_url': 'https://stepik.org/a/230401',
     'source_checked': '25 ноября 2026',
     'author_name': 'Артём Егоров', 'channel_name': 'egoroff_channel',
     'author_url': 'https://www.youtube.com/c/egoroffchannel',

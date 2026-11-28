@@ -5,7 +5,7 @@ DJANGO = {
     'name': 'Django, потанцуем?',
     'subtitle': 'Веб-разработка на Python: от маршрутов и шаблонов до ORM, форм и class-based views.',
     'level': 'Intermediate', 'is_free': False,
-    'stepik_url': 'https://stepik.org/course/114288/promo',
+    'stepik_url': 'https://stepik.org/a/114288',
     'source_checked': '27 ноября 2026',
     'author_name': 'Артём Егоров', 'channel_name': 'egoroff_channel',
     'author_photo': 'base_static/img/landing/artem-egorov.webp',

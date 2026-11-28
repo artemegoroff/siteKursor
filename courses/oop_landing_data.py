@@ -6,7 +6,7 @@ OOP_PYTHON = {
     'subtitle': 'Объектно-ориентированное программирование на Python: классы, методы, наследование и инструменты объектной модели.',
     'learning_course_pk': 6,
     'level': 'Intermediate', 'is_free': False,
-    'stepik_url': 'https://stepik.org/course/114354/promo',
+    'stepik_url': 'https://stepik.org/a/114354',
     'source_checked': '25 ноября 2026',
     'author_name': 'Артём Егоров', 'channel_name': 'egoroff_channel',
     'author_url': 'https://www.youtube.com/c/egoroffchannel',

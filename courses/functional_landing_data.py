@@ -9,7 +9,7 @@ FUNCTIONAL_PYTHON = {
     'subtitle': 'От аргументов и замыканий до декораторов, рекурсии и генераторов. Практический следующий шаг после основ Python.',
     'level': 'Intermediate',
     'is_free': False,
-    'stepik_url': 'https://stepik.org/course/195619/promo',
+    'stepik_url': 'https://stepik.org/a/195619',
     'source_checked': '17 ноября 2026',
     'price': '1 499',
     'rating': '4,9',
