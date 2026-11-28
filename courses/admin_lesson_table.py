@@ -8,13 +8,14 @@ from django.http import HttpResponseNotAllowed, HttpResponseRedirect, QueryDict
 from django.urls import path, reverse
 
 from .models import Lesson, slugify
+from .admin_lesson_content import CONTENT_COLUMNS
 
 COLUMNS = (
     ('title', 'Название урока'), ('module', 'Модуль'),
     ('parent', 'Родительский урок'), ('sort_order', 'Порядок'),
     ('slug', 'Slug'), ('seo_keywords', 'SEO keywords'),
-)
-DEFAULT_VISIBLE = ('title', 'module', 'parent', 'sort_order', 'slug')
+) + CONTENT_COLUMNS
+DEFAULT_VISIBLE = ('title', 'module', 'parent', 'sort_order', 'slug') + tuple(name for name, _ in CONTENT_COLUMNS)
 EDITABLE = ('title', 'slug', 'seo_keywords')
 SESSION_KEY = 'lesson_admin_table'
 
