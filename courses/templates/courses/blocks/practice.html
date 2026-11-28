@@ -6,7 +6,7 @@
 
         <div class="lesson-stepik-intro">
             <p class="lesson-stepik-intro__text">
-                Закрепите материал, выполнив задания.
+                {% if block.is_course_practice %}Откройте курс на Stepik, чтобы перейти к практике.{% else %}Закрепите материал, выполнив задания.{% endif %}
             </p>
 
             <a
@@ -15,7 +15,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
             >
-                Перейти к заданиям
+                {% if block.is_course_practice %}Открыть курс на Stepik{% else %}Перейти к заданиям{% endif %}
             </a>
         </div>
     </div>

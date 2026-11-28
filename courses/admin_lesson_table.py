@@ -4,19 +4,22 @@ from copy import copy
 from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Max
 from django.http import HttpResponseNotAllowed, HttpResponseRedirect, QueryDict
 from django.urls import path, reverse
 
-from .models import Lesson, slugify
+from .models import Lesson, LessonBlock, slugify
+from .practice import practice_blocks, validate_practice_url
 from .admin_lesson_content import CONTENT_COLUMNS
 
 COLUMNS = (
     ('title', 'Название урока'), ('module', 'Модуль'),
     ('parent', 'Родительский урок'), ('sort_order', 'Порядок'),
     ('slug', 'Slug'), ('seo_keywords', 'SEO keywords'),
+    ('practice_link', 'Ссылка на практику'),
 ) + CONTENT_COLUMNS
 DEFAULT_VISIBLE = ('title', 'module', 'parent', 'sort_order', 'slug') + tuple(name for name, _ in CONTENT_COLUMNS)
-EDITABLE = ('title', 'slug', 'seo_keywords')
+EDITABLE = ('title', 'slug', 'seo_keywords', 'practice_link')
 SESSION_KEY = 'lesson_admin_table'
 
 
@@ -35,6 +38,44 @@ class TableSettingsForm(forms.Form):
 
 
 class LessonListEditForm(forms.ModelForm):
+    practice_link = forms.URLField(
+        label='Ссылка на практику', required=False, assume_scheme='https', max_length=500,
+        validators=[validate_practice_url],
+        widget=forms.URLInput(attrs={'size': 40}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self._meta.fields == '__all__' or 'practice_link' not in self._meta.fields:
+            self.fields.pop('practice_link', None)
+            return
+        blocks = practice_blocks(self.instance)
+        self._practice_block = blocks[0] if blocks else None
+        field = self.fields['practice_link']
+        if len(blocks) > 1:
+            field.disabled = True
+            field.help_text = 'Несколько блоков практики: оставьте один в полной форме урока.'
+            field.widget.attrs['title'] = field.help_text
+        self.initial['practice_link'] = self._practice_block.practice_url.strip() if blocks else ''
+        field.widget.attrs['placeholder'] = 'Пусто — используется ссылка Stepik курса'
+
+    def save_practice(self, obj):
+        if 'practice_link' not in self.fields or 'practice_link' not in self.changed_data:
+            return
+        value = self.cleaned_data['practice_link']
+        blocks = list(obj.blocks.filter(kind=LessonBlock.Kind.PRACTICE))
+        if len(blocks) > 1:
+            raise ValidationError('Оставьте один блок практики в полной форме урока.')
+        block = blocks[0] if blocks else None
+        if block:
+            if value:
+                obj.blocks.filter(pk=block.pk, kind=LessonBlock.Kind.PRACTICE).update(practice_url=value)
+            else:
+                obj.blocks.filter(pk=block.pk, kind=LessonBlock.Kind.PRACTICE).delete()
+        elif value:
+            last = obj.blocks.aggregate(last=Max('sort_order'))['last'] or 0
+            obj.blocks.create(kind=LessonBlock.Kind.PRACTICE, practice_url=value, sort_order=last + 1)
+
     def clean(self):
         data = super().clean()
         if not self.has_changed():
@@ -92,6 +133,11 @@ class LessonTablePreferencesMixin:
             )
         return request._lesson_table_settings
 
+    def _can_manage_practice(self, request):
+        return request.user.has_perms([
+            'courses.add_lessonblock', 'courses.change_lessonblock', 'courses.delete_lessonblock',
+        ])
+
     def changelist_view(self, request, extra_context=None):
         if not self.has_view_or_change_permission(request):
             raise PermissionDenied
@@ -100,6 +146,8 @@ class LessonTablePreferencesMixin:
         visible, editable = self._table_settings(request)
         if not self.has_change_permission(request):
             editable = ()
+        elif not self._can_manage_practice(request):
+            editable = tuple(name for name in editable if name != 'practice_link')
         local = copy(self)
         local._table_visible = visible
         local.list_display = visible
@@ -113,7 +161,8 @@ class LessonTablePreferencesMixin:
         context = dict(extra_context or {})
         context['lesson_table_options'] = [
             {'name': name, 'label': label, 'visible': name in visible,
-             'editable': name in editable, 'can_edit': name in EDITABLE}
+             'editable': name in editable,
+             'can_edit': name in EDITABLE and (name != 'practice_link' or self._can_manage_practice(request))}
             for name, label in COLUMNS
         ]
         context['lesson_table_can_edit'] = self.has_change_permission(request)
@@ -149,6 +198,11 @@ class LessonTablePreferencesMixin:
         kwargs.setdefault('formset', LessonListFormSet)
         return super().get_changelist_formset(request, **kwargs)
 
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if isinstance(form, LessonListEditForm):
+            form.save_practice(obj)
+
     def get_urls(self):
         return [path('table-settings/', self.admin_site.admin_view(self.table_settings_view),
                      name='courses_lesson_table_settings')] + super().get_urls()
@@ -167,6 +221,8 @@ class LessonTablePreferencesMixin:
                 data = form.cleaned_data
                 if not self.has_change_permission(request):
                     data['editable_fields'] = []
+                elif not self._can_manage_practice(request):
+                    data['editable_fields'] = [name for name in data['editable_fields'] if name != 'practice_link']
                 request.session[SESSION_KEY] = data
                 self.message_user(request, 'Настройки таблицы сохранены.')
             else:

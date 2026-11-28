@@ -7,6 +7,7 @@ from django.db.models import Prefetch
 from django.utils.html import strip_tags
 
 from .models import LessonBlock
+from .practice import practice_blocks
 
 CONTENT_COLUMNS = (
     ('has_text', 'Текст'),
@@ -28,7 +29,7 @@ class LessonContentIndicatorsMixin:
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
         visible = getattr(self, '_table_visible', self.list_display)
-        if any(name in visible for name, _ in CONTENT_COLUMNS):
+        if 'practice_link' in visible or any(name in visible for name, _ in CONTENT_COLUMNS):
             queryset = queryset.prefetch_related(Prefetch(
                 'blocks',
                 queryset=LessonBlock.objects.only(
@@ -54,6 +55,13 @@ class LessonContentIndicatorsMixin:
                     flags['has_practice'] |= bool(block.practice_url.strip())
             obj._admin_content_flags = flags
         return obj._admin_content_flags
+
+    @admin.display(description='Ссылка на практику')
+    def practice_link(self, obj):
+        blocks = practice_blocks(obj)
+        if len(blocks) > 1:
+            return 'Несколько блоков — откройте урок'
+        return blocks[0].practice_url if blocks else ''
 
     @admin.display(boolean=True, description='Текст')
     def has_text(self, obj):

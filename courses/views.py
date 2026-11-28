@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404, render
 
 from .models import LearningCourse, LearningModule, Lesson
 from .navigation import build_lesson_tree
+from .practice import lesson_blocks_with_practice
 
 
 def get_course_tree(course, current_id=None):
@@ -150,9 +151,7 @@ def lesson_detail(
         'course': course,
         'module': lesson.module,
         'modules': modules,
-        'blocks': lesson.blocks.order_by(
-            'sort_order', 'id',
-        ),
+        'blocks': lesson_blocks_with_practice(lesson, course),
         'ancestors': lesson.ancestors_for_menu,
         'child_lessons': lesson.children_for_menu,
         'previous_lesson': previous,
