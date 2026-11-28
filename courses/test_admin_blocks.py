@@ -156,3 +156,15 @@ class LessonBlockAdminTests(TestCase):
         self.assertContains(response, 'data-lesson-blocks')
         self.assertNotContains(response, 'data-block-move')
         self.assertNotContains(response, 'class="module sortable"')
+
+    def test_second_practice_block_is_rejected_and_replacement_is_allowed(self):
+        blocks = [self.block_data(self.text), self.block_data(self.video), self.block_data(self.practice)]
+        new = self.block_data(kind='practice', practice_url='https://stepik.org/lesson/123')
+        response = self.client.post(self.url, self.payload(blocks + [new]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'только один блок практики')
+        self.assertEqual(self.lesson.blocks.filter(kind='practice').count(), 1)
+        blocks[-1]['DELETE'] = 'on'
+        response = self.client.post(self.url, self.payload(blocks + [new]))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(self.lesson.blocks.get(kind='practice').practice_url, 'https://stepik.org/lesson/123')

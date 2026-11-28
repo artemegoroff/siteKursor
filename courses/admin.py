@@ -454,12 +454,27 @@ class LessonBlockAdminForm(forms.ModelForm):
         return cleaned_data
 
 
+class LessonBlockInlineFormSet(SortableInlineAdminMixin.formset):
+    def clean(self):
+        super().clean()
+        if any(self.errors):
+            return
+        practice_forms = [
+            form for form in self.forms
+            if form.cleaned_data and not form.cleaned_data.get('DELETE')
+            and form.cleaned_data.get('kind') == LessonBlock.Kind.PRACTICE
+        ]
+        if len(practice_forms) > 1:
+            raise forms.ValidationError('У урока может быть только один блок практики. Удалите лишние блоки или измените их тип.')
+
+
 class LessonBlockInline(
     SortableInlineAdminMixin,
     admin.StackedInline,
 ):
     model = LessonBlock
     form = LessonBlockAdminForm
+    formset = LessonBlockInlineFormSet
     extra = 0
     template = 'admin/courses/lesson/blocks_inline.html'
     ordering = ('sort_order', 'id')
