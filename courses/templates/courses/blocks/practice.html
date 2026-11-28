@@ -1,22 +1,10 @@
 <section class="lesson-section" id="block-{{ block.pk }}">
-    <div class="lesson-panel-card">
-        <h2 class="lesson-panel-card__title">
-            {{ block.title|default:"Практика" }}
-        </h2>
-
-        <div class="lesson-stepik-intro">
-            <p class="lesson-stepik-intro__text">
-                {% if block.is_course_practice %}Откройте курс на Stepik, чтобы перейти к практике.{% else %}Закрепите материал, выполнив задания.{% endif %}
-            </p>
-
-            <a
-                    href="{{ block.practice_url }}"
-                    class="btn btn-info"
-                    target="_blank"
-                    rel="noopener noreferrer"
-            >
-                {% if block.is_course_practice %}Открыть курс на Stepik{% else %}Перейти к заданиям{% endif %}
-            </a>
+    <div class="lesson-practice">
+        <div class="lesson-practice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></div>
+        <div class="lesson-practice__copy">
+            <h2 class="lesson-practice__title">{{ block.title|default:"Время практики" }}</h2>
+            <p>{% if block.is_course_practice %}Перейдите в курс на Stepik и закрепите изученное в заданиях.{% else %}Попробуйте применить изученное — решите задания по теме.{% endif %}</p>
         </div>
+        <a href="{{ block.practice_url }}" class="lesson-practice__button" target="_blank" rel="noopener noreferrer">{% if block.is_course_practice %}Открыть курс на Stepik{% else %}Перейти к заданиям{% endif %}</a>
     </div>
 </section>

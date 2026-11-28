@@ -16,7 +16,7 @@ LANDING_COURSES = {
         'is_free': True,
         'name': 'Инди-курс программирования на Python',
         'subtitle': 'Бесплатный курс Python с нуля: видео, текст и практика на Stepik.',
-        'stepik_url': 'https://stepik.org/course/63085/promo',
+        'stepik_url': 'https://stepik.org/a/63085',
         'source_checked': '17 ноября 2026',
         'rating': '4,9',
         'reviews_count': '2 600+',

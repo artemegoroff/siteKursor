@@ -19,7 +19,7 @@ class LandingTests(TestCase):
         self.assertEqual(schema['@type'], 'Course')
         self.assertTrue(schema['isAccessibleForFree'])
         self.assertEqual(schema['url'], 'http://testserver/learn/basic-python/')
-        self.assertContains(response, 'https://stepik.org/course/63085/promo')
+        self.assertContains(response, 'https://stepik.org/a/63085')
         self.assertContains(response, 'data-demo-form')
 
     def test_unknown_course(self):
@@ -54,7 +54,7 @@ class LandingTests(TestCase):
         self.assertFalse(schema['isAccessibleForFree'])
         self.assertEqual(schema['educationalLevel'], 'Intermediate')
         self.assertEqual(schema['url'], 'http://testserver/learn/functional-python/')
-        self.assertContains(response, 'https://stepik.org/course/195619/promo')
+        self.assertContains(response, 'https://stepik.org/a/195619')
         self.assertContains(response, 'data-fp-lab')
         self.assertContains(response, 'class="module"', count=9)
         for asset in ['base_static/css/landing/functional-python.css', 'base_static/js/landing/functional-python.js']:

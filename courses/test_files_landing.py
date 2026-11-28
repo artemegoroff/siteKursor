@@ -18,7 +18,7 @@ class ModulesFilesLandingTests(TestCase):
         self.assertContains(response, 'Нужны знания двух предыдущих курсов.')
         self.assertContains(response, 'class="fm-topic"', count=8)
         self.assertContains(response, 'Вся теория')
-        self.assertContains(response, 'https://stepik.org/course/230401/promo')
+        self.assertContains(response, 'https://stepik.org/a/230401')
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', response.content.decode(), re.S).group(1))
         self.assertFalse(schema['isAccessibleForFree'])
         self.assertEqual(schema['url'], 'http://testserver/learn/python-modules-files/')

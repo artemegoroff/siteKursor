@@ -19,7 +19,7 @@ class DjangoLandingTests(TestCase):
         self.assertContains(response, '/learn/python-oop/')
         self.assertContains(response, 'HTML, CSS и JavaScript')
         self.assertContains(response, 'Вся теория курса')
-        self.assertContains(response, 'https://stepik.org/course/114288/promo')
+        self.assertContains(response, 'https://stepik.org/a/114288')
         self.assertContains(response, 'data-dj-lab')
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', response.content.decode(), re.S).group(1))
         self.assertEqual(schema['url'], 'http://testserver/learn/django/')

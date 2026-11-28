@@ -1,5 +1,6 @@
 """Current course links shared by the home page and navigation."""
 import re
+from urllib.parse import urlsplit
 
 from django.db.models import Count
 from django.urls import reverse
@@ -16,6 +17,17 @@ LANDING_ALIASES = {
     'python-modules-files': {'python-modules-files', 'модули и файлы в python', 'сохрани меня, если сможешь: модули и файлы в python'},
 }
 
+
+
+def stepik_course_id(value):
+    try:
+        url = urlsplit(value or '')
+        if url.hostname not in {'stepik.org', 'www.stepik.org'}:
+            return None
+        match = re.match(r'^/(?:course|a)/(\d+)(?:/|$)', url.path)
+        return match.group(1) if match else None
+    except ValueError:
+        return None
 
 
 def count_label(number, forms):
@@ -46,10 +58,10 @@ def course_catalogue(request):
 def landing_cards(courses):
     cards = []
     for slug, data in LANDING_COURSES.items():
-        identifier = re.search(r'/course/(\d+)', data['stepik_url']).group(1)
+        identifier = stepik_course_id(data['stepik_url'])
         linked = next((course for course in courses if course.pk == data.get('learning_course_pk')), None)
         if linked is None:
-            linked = next((course for course in courses if re.search(r'/course/' + identifier + r'(?:[/?#]|$)', course.stepik or '')), None)
+            linked = next((course for course in courses if stepik_course_id(course.stepik) == identifier), None)
         if linked is None:
             aliases = LANDING_ALIASES.get(slug, set())
             linked = next((course for course in courses if course.slug in aliases or course.title.strip().casefold() in aliases), None)
