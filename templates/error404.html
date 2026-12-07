@@ -1,29 +1,76 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <style>
-        html,body{
-    margin:0;
-    height:100%;
-    overflow:hidden;
-}
-img{
-    min-height:100%;
-    min-width:100%;
-    height:auto;
-    width:auto;
-    position:absolute;
-    top:-100%; bottom:-100%;
-    left:-100%; right:-100%;
-    margin:auto;
-}
-    </style>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <meta name="theme-color" content="#172441">
+    <title>404 — Страница не найдена | egoroffpython</title>
+    <link rel="stylesheet" href="{% static 'base_static/css/site-wordmark.css' %}">
+    <link rel="stylesheet" href="{% static 'base_static/css/error404.css' %}">
+    <script src="{% static 'base_static/js/error404.js' %}" defer></script>
 </head>
-<body>
-
-<img src="{% static 'base_static/img/core-img/404_error.jpg' %}" alt="">
-
+<body class="error-page">
+    <header class="error-header">
+        {% include 'includes/site_wordmark.html' with wordmark_theme='light' only %}
+        <span class="error-header__note">Даже питоны иногда ошибаются</span>
+    </header>
+    <main class="error-layout">
+        <div class="error-copy">
+            <p class="error-eyebrow"><span aria-hidden="true"></span> Ошибка 404</p>
+            <h1>Кажется, нас<br>слегка придавило.</h1>
+            <p class="error-description">Страница не найдена. Возможно, она переехала или в адресе закралась опечатка. Питон скоро придёт в себя, а вы уже можете продолжить учиться.</p>
+            <nav class="error-actions" aria-label="Куда перейти">
+                <a class="error-button error-button--primary" href="{% url 'home:main_page' %}">На главную <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <a class="error-button error-button--secondary" href="{% url 'courses:courses_home' %}">К урокам <span aria-hidden="true">→</span></a>
+            </nav>
+            <p class="error-footnote"><code>except PageNotFound:</code> начинаем с главной</p>
+        </div>
+        <div class="error-art" data-error-animation>
+            <svg class="python-scene" viewBox="0 0 600 520" role="img" aria-labelledby="python-title python-description">
+                <title id="python-title">Питон после встречи с ошибкой 404</title>
+                <desc id="python-description">Мультяшный зелёный питон с примятым хвостом покачивается. Вместо глаз у него крестики, над головой кружатся звёздочки, а рядом лежит тяжёлый блок с числом 404.</desc>
+                <defs>
+                    <linearGradient id="snake-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ed80"/><stop offset="1" stop-color="#93bb4c"/></linearGradient>
+                    <linearGradient id="stone-blue" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#7b95ba"/><stop offset="1" stop-color="#435b80"/></linearGradient>
+                    <pattern id="scene-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#a9bedc" stroke-opacity=".1"/></pattern>
+                </defs>
+                <circle cx="310" cy="259" r="222" fill="url(#scene-grid)"/>
+                <ellipse class="scene-shadow" cx="306" cy="432" rx="220" ry="22" fill="#0a1429" opacity=".6"/>
+                <path d="M107 447H519" stroke="#7188ae" stroke-opacity=".25" stroke-linecap="round"/>
+                <!-- A flattened coil and an upturned tail make the impact readable. -->
+                <path d="M176 401C232 370 352 383 412 397C457 407 487 394 509 369C501 411 476 435 431 434L188 433Z" fill="#9fbe52" stroke="#314638" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M232 408C295 399 361 414 410 414" fill="none" stroke="#e1ef9b" stroke-width="13" stroke-linecap="round"/>
+                <g class="python-sway">
+                    <path d="M202 414C131 409 114 366 134 323C149 291 189 271 194 235C199 203 180 181 192 158C206 130 250 130 275 146C306 166 308 200 286 218C265 237 244 223 240 249C234 289 195 312 190 342C186 362 204 370 229 374C266 381 262 413 237 418Z" fill="url(#snake-green)" stroke="#314638" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M212 222C229 266 184 301 167 331C153 358 167 383 210 392" fill="none" stroke="#e9efa7" stroke-width="21" stroke-linecap="round"/>
+                    <g fill="#729747" opacity=".7"><ellipse cx="191" cy="282" rx="12" ry="9" transform="rotate(-40 191 282)"/><ellipse cx="146" cy="332" rx="9" ry="13"/><ellipse cx="235" cy="158" rx="14" ry="8"/><ellipse cx="218" cy="374" rx="13" ry="7"/></g>
+                    <path d="M193 200L164 211L145 205M164 211L149 225" fill="none" stroke="#f5a17b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g stroke="#283a35" stroke-width="6" stroke-linecap="round"><path d="m213 178 13 13m0-13-13 13M259 175l13 13m0-13-13 13"/></g>
+                    <path d="M240 211q10 7 19-1" fill="none" stroke="#536439" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="281" cy="203" rx="10" ry="6" fill="#edbc8b" opacity=".65"/>
+                </g>
+                <g class="dizzy-stars" fill="#ffe294">
+                    <path class="dizzy-star dizzy-star--one" d="m170 110 5 12 13 2-10 9 2 13-10-7-12 7 3-13-10-9 13-2Z"/>
+                    <path class="dizzy-star dizzy-star--two" d="m310 95 5 12 13 2-10 9 2 13-10-7-12 7 3-13-10-9 13-2Z"/>
+                    <path class="dizzy-star dizzy-star--three" d="m264 65 3 8 9 1-7 6 2 9-7-5-8 5 2-9-7-6 9-1Z"/>
+                </g>
+                <path d="M164 101C197 72 291 72 324 111" fill="none" stroke="#ffe294" stroke-width="2" stroke-dasharray="4 10" opacity=".4"/>
+                <g transform="rotate(8 357 338)">
+                    <path d="m279 278 23-24h136l27 25-3 126-25 19H293l-18-24Z" fill="#334b70" stroke="#263a58" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="m279 278 22-24h136l27 25-27 18H300Z" fill="#91a6c4"/>
+                    <path d="m279 278 158 19v127H293l-18-24Z" fill="url(#stone-blue)"/>
+                    <path d="m437 297 27-18-2 126-25 19Z" fill="#344969"/>
+                    <path d="m311 282 13 14-6 18m85 85-10-15 6-14" fill="none" stroke="#afc0d7" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+                    <text x="356" y="374" text-anchor="middle" fill="#edf3ff" font-family="ui-monospace, monospace" font-size="62" font-weight="800">404</text>
+                </g>
+                <g stroke="#a8bedc" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="m110 380-16-10m16 30H88m387-53 13-13m-8 33 20-4"/></g>
+            </svg>
+            <button class="animation-toggle" type="button" aria-pressed="false" hidden>Остановить анимацию</button>
+            <span class="scene-caption" aria-hidden="true">Python.exe временно задумался</span>
+        </div>
+    </main>
+    <footer class="error-footer">Хорошая новость: ваши знания Python на месте.</footer>
 </body>
 </html>
