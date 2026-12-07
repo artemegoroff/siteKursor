@@ -1,0 +1,50 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body.error-page { margin: 0; min-height: 100svh; background: #172441; color: #f3f6ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; display: flex; flex-direction: column; }
+.error-page::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 78% 48%, #31486b65, transparent 56%); z-index: -1; }
+.error-header, .error-layout, .error-footer { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }
+.error-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 34px; }
+.error-header__note { font-size: 12px; color: #b0bed3; }
+.error-layout { flex: 1; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 20px; padding-block: 25px 45px; }
+.error-copy { position: relative; z-index: 1; }
+.error-eyebrow { display: flex; align-items: center; gap: 9px; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #d2e98a; margin: 0 0 25px; }
+.error-eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 5px #c8e37e12; }
+h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.045em; font-weight: 750; margin: 0 0 25px; }
+.error-description { max-width: 460px; font-size: 16px; line-height: 1.8; color: #bac7db; margin: 0; }
+.error-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.error-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 25px; min-height: 51px; padding: 13px 20px; border-radius: 12px; text-decoration: none; font-weight: 650; font-size: 14px; transition: background .2s, transform .2s; }
+.error-button--primary { background: #d1e888; color: #203329; }
+.error-button--primary:hover { background: #e0f3a7; transform: translateY(-2px); }
+.error-button--secondary { color: #edf3ff; border: 1px solid #62718b; }
+.error-button--secondary:hover { background: #ffffff0c; transform: translateY(-2px); }
+.error-footnote { margin: 27px 0 0; color: #a7b6cf; font-size: 11px; line-height: 1.8; }
+.error-footnote code { color: #a9c0df; }
+.error-art { position: relative; min-width: 0; text-align: center; }
+.python-scene { width: 100%; height: auto; display: block; overflow: visible; }
+.python-sway { transform-origin: 204px 405px; animation: python-wobble 2.8s ease-in-out infinite; }
+.dizzy-star { transform-box: fill-box; transform-origin: center; animation: star-drift 2.8s ease-in-out infinite; }
+.dizzy-star--two { animation-delay: -.9s; }
+.dizzy-star--three { animation-delay: -1.8s; }
+@keyframes python-wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes star-drift { 0%, 100% { transform: translateY(0) rotate(-15deg); opacity: .65; } 50% { transform: translateY(-10px) rotate(15deg); opacity: 1; } }
+.error-art.is-paused * { animation-play-state: paused !important; }
+.animation-toggle { border: 1px solid #536581; background: #1c2b48; color: #d2dced; border-radius: 20px; padding: 8px 12px; font: inherit; font-size: 11px; cursor: pointer; min-height: 36px; }
+.animation-toggle:hover { background: #2b3e5d; }
+.scene-caption { display: block; margin-top: 12px; font-family: ui-monospace, monospace; font-size: 11px; color: #a7b6cf; }
+.error-footer { padding-block: 20px 28px; color: #a7b6cf; font-size: 12px; border-top: 1px solid #ffffff12; }
+a:focus-visible, button:focus-visible { outline: 3px solid #ffe294; outline-offset: 5px; }
+@media (max-width: 800px) {
+    .error-header, .error-layout, .error-footer { width: calc(100% - 40px); }
+    .error-header { padding-block: 24px; }
+    .error-header__note { display: none; }
+    .error-layout { grid-template-columns: 1fr; gap: 0; padding-block: 25px 35px; }
+    .error-copy { max-width: 540px; }
+    h1 { font-size: clamp(34px, 7vw, 50px); }
+    .error-art { max-width: 480px; width: 100%; justify-self: center; margin-top: 5px; }
+    .error-description { font-size: 15px; }
+    .error-footnote { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .animation-toggle { display: none; }
+}

@@ -59,6 +59,8 @@ def search(request):
 
 
 def e_handler404(request, exception):
+    # Render even if catalogue data is unavailable; the error page has no menu.
+    request._learning_catalogue = []
     return render(request, 'error404.html', status=404)
 
 
