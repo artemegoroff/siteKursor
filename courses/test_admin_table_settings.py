@@ -165,3 +165,38 @@ class LessonTableSettingsTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.context['cl'].formset.non_form_errors())
         self.assertEqual(Lesson.objects.filter(pk__in=[self.a.pk, self.b.pk], slug__isnull=True).count(), 2)
+
+    def test_empty_module_filter_renders_empty_changelist(self):
+        response = self.client.get(self.list_url, {
+            'course': self.other.course_id, 'module_custom': self.other.pk,
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['cl'].result_count, 0)
+        self.assertContains(response, 'Настроить таблицу')
+
+    def test_empty_results_with_practice_editing_render_empty_changelist(self):
+        self.configure(visible=['title', 'sort_order', 'practice_link'], editable=['practice_link'])
+        filters = [
+            {'course': self.other.course_id, 'module_custom': self.other.pk},
+            {'q': 'no-matching-lesson'},
+        ]
+        for query in filters:
+            with self.subTest(query=query):
+                response = self.client.get(self.list_url, query)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.context['cl'].result_count, 0)
+                self.assertContains(response, 'Настроить таблицу')
+                formset = response.context['cl'].formset
+                self.assertEqual(formset.total_form_count(), 0)
+                with self.assertNumQueries(0):
+                    empty_form = formset.empty_form
+                self.assertIsNone(empty_form.instance.pk)
+                self.assertEqual(empty_form.initial['practice_link'], '')
+                self.assertFalse(empty_form.fields['practice_link'].disabled)
+
+    def test_entirely_empty_lesson_list_with_practice_editing(self):
+        self.configure(visible=['title', 'practice_link'], editable=['practice_link'])
+        Lesson.objects.all().delete()
+        response = self.client.get(self.list_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['cl'].result_count, 0)
