@@ -49,7 +49,8 @@ class LessonListEditForm(forms.ModelForm):
         if self._meta.fields == '__all__' or 'practice_link' not in self._meta.fields:
             self.fields.pop('practice_link', None)
             return
-        blocks = practice_blocks(self.instance)
+        # Django builds an unsaved empty_form to collect media for empty lists.
+        blocks = practice_blocks(self.instance) if self.instance.pk is not None else []
         self._practice_block = blocks[0] if blocks else None
         field = self.fields['practice_link']
         if len(blocks) > 1:

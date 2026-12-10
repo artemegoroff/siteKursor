@@ -33,7 +33,7 @@ class LearningCourse(models.Model):
         'Описание курса', blank=True, null=True,
     )
     seo_keywords = models.TextField(
-        'Keywords', blank=True, max_length=160,
+        'Keywords', blank=True, max_length=500,
     )
     stepik = models.CharField(
         'Stepik', max_length=200, blank=True, null=True,
@@ -134,7 +134,7 @@ class Lesson(models.Model):
         'Порядок', default=0, db_index=True,
     )
     seo_keywords = models.TextField(
-        'Keywords', blank=True, max_length=160,
+        'Keywords', blank=True, max_length=500,
     )
 
     def clean(self):
